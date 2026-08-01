@@ -104,10 +104,14 @@ return (new PhpCsFixer\Config('BondForge'))
         'modifier_keywords'     => [
             'elements' => ['property', 'method', 'const'],
         ],
+        // Allow Yoda-style comparisons but do not force them: setting each
+        // comparison type to null leaves existing code untouched in either
+        // direction (won't convert Yoda -> non-Yoda or non-Yoda -> Yoda).
         'yoda_style' => [
-            'equal'            => false,
-            'identical'        => false,
-            'less_and_greater' => false,
+            'equal'                => null,
+            'identical'            => null,
+            'less_and_greater'     => null,
+            'always_move_variable' => false,
         ],
     ])
     ->setFinder($finder)
