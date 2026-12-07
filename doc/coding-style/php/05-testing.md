@@ -21,12 +21,12 @@ Tests live under `tests/`, namespace `App\Tests\`, and mirror `src/`.
 ## Classes and methods
 
 - Test classes are `final` and end in `Test`. `[convention]`
-- Test methods are **camelCase and start with `test`**: `testExpectedStatusPasses`. `[fixer]` (`php_unit_method_casing: camel_case`)
+- Test methods are **always camelCase** and start with `test`: `testExpectedStatusPasses`. Never `test_snake_case`, never `method_state_expected`. `[fixer]` (`php_unit_method_casing: camel_case`)
 - The name says the behaviour and, where it matters, the condition: `testStatusMapsToTypedException`.
 - `setUp() : void` builds the object under test. Keep it short.
 - Use `#[Test]` attributes only where a method cannot start with `test`; the prefix is the default.
 
-> The older guideline text recommends `method_underTest_expectedBehavior_givenContext`. The fixer forbids underscores in test method names and the suite follows it (about 3,960 camelCase methods against 42 with underscores). See [08](08-open-questions.md).
+> The older `bf-core` guideline text recommends `method_underTest_expectedBehavior_givenContext`. That guidance is wrong and is to be removed ([08](08-open-questions.md#known-cleanup)). About 3,960 test methods are camelCase against 42 with underscores, and the fixer rewrites underscores.
 
 ## Groups
 

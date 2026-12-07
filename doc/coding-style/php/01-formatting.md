@@ -8,7 +8,7 @@ Everything in this document is `[fixer]` unless tagged otherwise. Run `vendor/bi
 - Start with `<?php`, a blank line, then `declare(strict_types=1);`. See [02](02-language-and-types.md).
 - End the file with a single newline (PSR-12 wins over the `.editorconfig` `insert_final_newline = false` setting).
 - One class, interface, trait or enum per file, in a file named after it.
-- Soft line limit of 120 characters. `[convention]` Nothing enforces it and about 1,200 existing lines exceed it; wrap new code, do not reflow old code to satisfy it.
+- The 120-character line length is a **soft** limit, not a hard rule. `[convention]` Nothing enforces it. Wrap a line when doing so makes it easier to read; do not break a readable line, a URL, a long string or a translation key just to fit. About 1,200 existing lines exceed it, and old code is not reflowed to satisfy it.
 
 ## Braces: Allman for functions, PSR-12 for the rest
 
@@ -86,7 +86,18 @@ return [
 
 Alignment applies to a contiguous run of lines. A blank line or a multi-line value ends the run.
 
-**Constructor-promoted parameters** are often aligned by type in the existing code (`private EntityManagerInterface   $entityManager,`). The fixer neither requires nor removes this. `[convention]` Either form is accepted; do not churn existing files to change it.
+**Constructor-promoted parameters SHOULD be aligned** by type, so the parameter names line up: `[convention]`
+
+```php
+public function __construct(
+    private EntityManagerInterface   $entityManager,
+    private EventDispatcherInterface $eventDispatcher,
+)
+{
+}
+```
+
+This is intended to become a **MUST** once a fixer rule enforces it. Today the fixer neither requires nor removes it, so a reviewer cannot demand it yet. Do not churn existing files only to align them.
 
 ## Arrays
 

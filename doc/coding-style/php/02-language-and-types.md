@@ -5,10 +5,12 @@ Target: modern PHP (`bf-core` runs 8.6). Use current language features; do not w
 ## Files and classes
 
 - Every PHP file declares `declare(strict_types=1);`. `[fixer]` `bf-core` has no exceptions.
-- Classes are `final` by default. `[convention]` About 750 of 880 concrete classes in `bf-core` are `final`. Leave a class open only when:
+- Classes are `final` by default. `[convention]` About 750 of 880 concrete classes in `bf-core` are `final`. It is not strictly enforced, because some classes cannot be final and still be tested. Use `final` **unless the class must be extended in a test** (to build a test double, for example). Leave a class open only when:
+  - a test has to extend it, and the test says so;
   - Doctrine needs to proxy it (**entities are not final**);
   - it is deliberately an extension point, in which case say so in its docblock;
   - it is an abstract base.
+  Prefer an interface and a hand-written double over opening a class, where that is practical.
 - `final readonly class` for value objects, DTOs and other immutable data.
 - Abstract classes are prefixed `Abstract` (`AbstractRulesEngine`), unless the name is already a clear role (`BondAppEvent`, `RexIntegrationException`).
 - Do not add `final` to methods inside a final class. `[analysis]`
@@ -38,7 +40,7 @@ final class AttachmentDownloadController extends AbstractController
 - Avoid `mixed`. It exists in `bf-core` (mostly at framework boundaries); a new `mixed` needs a reason.
 - Avoid bare `array` in a public signature. Describe it in a docblock (see below) or replace it with a DTO or value object.
 - Use `static` as the return type for fluent setters on entities (`public function setName(string $name) : static`).
-- Use `\DateTimeImmutable`. Mutable `\DateTime` appears in about 40 places, mostly forms; do not add more.
+- Prefer `\DateTimeImmutable`. Use mutable `\DateTime` **only when you must manipulate a date** (`modify()`, `setDate()`, `setTime()` and similar), and keep it local: convert back to an immutable value before it leaves the method or crosses a boundary. `\DateTime` appears in about 40 places in `bf-core`, mostly forms.
 - Prefer `Symfony\Component\Uid` types (`Ulid`, `Uuid`) for identifiers exposed outside the application.
 
 ## Constants

@@ -14,12 +14,12 @@ A compressed form of documents 01 to 06. When something here is unclear, the ful
 ## Every PHP file
 
 - [ ] `declare(strict_types=1);`
-- [ ] Class is `final` (unless it is an entity or a deliberate extension point); value objects and DTOs are `final readonly`.
+- [ ] Class is `final` (unless a test must extend it, or it is an entity, an abstract base or a deliberate extension point); value objects and DTOs are `final readonly`.
 - [ ] Constructor promotion, `readonly` where possible.
 - [ ] Every parameter, return and property is typed. No new `mixed`, no bare `array` in a public signature.
 - [ ] Typed constants (`private const array X`); no magic numbers or opaque strings.
 - [ ] Enums rather than string or integer sets; user-facing text through `label()` and translations.
-- [ ] `\DateTimeImmutable`; global classes written with a leading backslash.
+- [ ] `\DateTimeImmutable` (`\DateTime` only for date manipulation); global classes written with a leading backslash.
 - [ ] Early returns; no `else` unless it is clearer; `match` over `switch`; no nested loops without cause.
 - [ ] Ternaries are fine; **never nest them**.
 - [ ] Narrowest `catch`; no swallowed exceptions; no internal messages in responses.

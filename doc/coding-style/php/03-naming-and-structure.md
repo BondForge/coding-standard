@@ -39,7 +39,7 @@ An interface is recognised by its **namespace**, not by a suffix.
 - Interfaces live in a `Contract` namespace: `App\Service\Contract\FileStorage`, `App\Repository\Contract\...`, `App\Event\Contract\AppEvent`. (Hexagonal profile: use-case interfaces in `<Context>\Application\Contract`; repository interfaces in `<Context>\Domain\Repository`. A `Contract` namespace holds interfaces only.)
 - Implementations live **outside** `Contract`.
 - An interface is named with a plain **role noun**: `FileStorage`, `Notifier`, `Signer`, `Clock`, `PaymentGateway`, `AppEvent`.
-- Do **not** add an `Interface` suffix or an `I` prefix to a new interface.
+- **Never** add an `Interface` suffix or an `I` prefix to an interface. This is not a preference to weigh: it is deliberately excluded from BondForge naming.
 - The implementation name says **how** the role is fulfilled: `S3FileStorage`, `LocalFileStorage`, `AwsKmsSigner`, `DoctrineTaskRepository`.
 - Avoid `Default`, `Main` and `Primary` prefixes. If there is only one implementation today, still name it for its mechanism.
 - Bind the interface to its implementation through Symfony autowiring or an alias.
@@ -53,7 +53,7 @@ interface AgencyBoundaryPolicy
 }
 ```
 
-Existing interfaces that carry an `Interface` suffix (28 of 106 in `bf-core`, concentrated in `Repository/Esign/Contract/` and `Enum/Contract/`) are migrated when the file is otherwise being changed. Do not rename them in unrelated work. `[convention]`
+Existing interfaces that carry an `Interface` suffix (28 of 106 in `bf-core`, concentrated in `Repository/Esign/Contract/` and `Enum/Contract/`) are debt and need cleanup. Do not copy them. A rename touches every consumer, so do it as its own change rather than inside feature work ([08](08-open-questions.md#known-cleanup)). `[convention]`
 
 Interfaces from third-party packages keep their own names (`EntityManagerInterface`).
 
@@ -83,7 +83,7 @@ Prefer a specific noun to `*Service` when one exists (`BondFeeCalculator`, `File
 
 Traits describe a **characteristic**, so they are named as capabilities or adjectives, not actions: `Timestampable`, `SoftDeletable`, `TenantOwned`, `UserAware`. Do not name a trait `AddTimestamps` or `GenerateUuid`.
 
-**Divergence:** the two traits in `src/Trait/` (`HashChainedTrait`, `PersonTrait`) and the Doctrine behaviours (`TimestampableTrait`) carry a `Trait` suffix. New traits follow the capability rule; whether to keep the suffix is an open question ([08](08-open-questions.md)).
+This is a requirement. The traits in `src/Trait/` (`HashChainedTrait`, `PersonTrait`) carry a `Trait` suffix and need cleanup (for example `HashChained`, `PersonAware`); `TimestampableTrait` is a vendor trait and keeps its name. Do not copy the suffix into new code. Rename existing traits as a separate cleanup change, not inside feature work ([08](08-open-questions.md#known-cleanup)).
 
 ### Events
 

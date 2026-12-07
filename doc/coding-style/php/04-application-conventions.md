@@ -93,7 +93,7 @@ public function download(
 - Inbound wall-clock times are treated as the tenant's display timezone and converted with `InboundDateTimeNormalizer`, usually through the form transformer `LocalToUtcDateTimeTransformer`. The transformer converts in both directions (`transform` to display zone, `reverseTransform` back to UTC).
 - Outbound: Twig uses `{{ value|display_datetime }}`; APIs return a `*TenantDisplay` field next to the UTC field.
 - Never convert inside an entity setter or getter.
-- Use `\DateTimeImmutable`.
+- Prefer `\DateTimeImmutable`; `\DateTime` only for date manipulation, kept local ([02](02-language-and-types.md#types)).
 
 ## Translations
 

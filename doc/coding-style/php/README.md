@@ -33,6 +33,8 @@ The coding style for BondForge PHP projects, written so that an engineer or a co
 - **SHOULD** and **SHOULD NOT**: the default. Deviate only with a reason a reviewer would accept.
 - **MAY**: permitted, not preferred.
 
+**Spelling.** Documentation and comments may use US or UK spelling. Be consistent within a document. Identifiers, API fields, translation keys and quoted strings are never respelled.
+
 **Enforcement tags.** Each rule says how it is checked.
 
 | Tag | Meaning |
