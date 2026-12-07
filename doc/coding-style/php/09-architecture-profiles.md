@@ -4,8 +4,10 @@ This standard does **not** pick one application architecture. BondForge PHP proj
 
 | Profile | Used by | Shape |
 |---|---|---|
-| **Symfony** | `bf-core` today | Standard Symfony layout, organised by technical type (`Controller`, `Entity`, `Service`) |
-| **Hexagonal** | Rex; the planned target for `bf-core` and other BondForge PHP projects | Domain-driven design, organised by bounded context, each with `Domain`, `Application` and `Infrastructure` layers |
+| **Symfony** | `bf-core` and BondConnect API today | Standard Symfony layout, organised by technical type (`Controller`, `Entity`, `Service`) |
+| **Hexagonal** | Rex and Crimson Ledger API (code name Continental); the planned target for `bf-core`, BondConnect API and other BondForge PHP projects | Domain-driven design, organised by bounded context, each with `Domain`, `Application` and `Infrastructure` layers |
+
+All of these are Symfony applications. "Symfony profile" means the conventional technical-type layout, not "uses Symfony"; a Hexagonal project still uses the Symfony framework inside its Infrastructure layer.
 
 ## Which profile applies
 
@@ -29,7 +31,7 @@ These hold whatever the layout. Writing code to them is also the cheapest prepar
 
 ## Symfony profile
 
-Current profile of `bf-core`. Namespace root `App\`.
+Current profile of `bf-core` and BondConnect API. Namespace root `App\`.
 
 | Directory | Holds |
 |---|---|
@@ -47,7 +49,7 @@ Current profile of `bf-core`. Namespace root `App\`.
 
 ## Hexagonal profile
 
-Current profile of Rex. Namespace root `App\`.
+Current profile of Rex and Crimson Ledger API. Namespace root `App\`.
 
 ### Structure
 
@@ -115,14 +117,14 @@ Useful when planning a migration. It is a guide, not a recipe; each context's de
 | `Controller/…` | adapter under `<Context>/Infrastructure` or `Integrations/Infrastructure/Api` |
 | `Exception/…` | `Domain/Exception` or `Application/Exception` by where it is raised |
 
-## Moving `bf-core` from Symfony to Hexagonal
+## Moving a project from Symfony to Hexagonal
 
-`bf-core` is planned to adopt the Hexagonal profile, as Rex has. No migration has started, so today it follows the Symfony profile. Until its own instructions say otherwise:
+`bf-core` and BondConnect API are planned to adopt the Hexagonal profile, as Rex and Crimson Ledger API already have. No migration has started in either, so each follows the Symfony profile today. Until its own instructions say otherwise:
 
 - Write new code to the Symfony layout described above.
 - Keep that code migration-friendly using the common rules: depend on `Contract` interfaces, keep framework types out of business logic, and keep entities free of presentation and conversion logic.
 - Do not pre-create layers, move files, or rename namespaces. Doing so makes a half-migrated tree that neither profile describes.
-- When the migration starts, it is planned and ticketed **per bounded context**, and the project's instructions record which contexts have moved. This document is then updated, not bypassed.
+- When a migration starts, it is planned and ticketed **per bounded context**, and the project's instructions record which contexts have moved. This document is then updated, not bypassed.
 
 ## Project overrides
 

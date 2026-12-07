@@ -42,7 +42,7 @@ The coding style for BondForge PHP projects, written so that an engineer or a co
 | `[test]` | A repository test fails on a violation. |
 | `[convention]` | Followed in the codebase and reviewed by people. No tool checks it. |
 
-**Architecture.** The standard supports two profiles, **Symfony** and **Hexagonal** DDD, and does not lock a project into either. `bf-core` is on the Symfony profile today and is planned to move to Hexagonal, as Rex already is. Layout and layering rules are in [09](09-architecture-profiles.md); everything else applies to both.
+**Architecture.** The standard supports two profiles, **Symfony** and **Hexagonal** DDD, and does not lock a project into either. `bf-core` and BondConnect API are on the Symfony profile today and are planned to move to Hexagonal, as Rex and Crimson Ledger API (Continental) already are. Layout and layering rules are in [09](09-architecture-profiles.md); everything else applies to both.
 
 **Scope tags.** Most rules apply to every BondForge PHP project. Rules specific to `bf-core` (tenancy, JSend, Rex) are in [04-application-conventions.md](04-application-conventions.md) and marked **bf-core**. Another project adopting this standard should treat those as examples of the pattern, not requirements.
 
