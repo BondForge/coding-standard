@@ -30,6 +30,7 @@ A compressed form of documents 01 to 06. When something here is unclear, the ful
 - [ ] Ran `vendor/bin/php-cs-fixer fix`.
 - [ ] Function and method braces on their own line; ` : type` with a space before the colon.
 - [ ] Trailing commas in multi-line arrays, arguments and parameters.
+- [ ] No Yoda conditions: variable on the left (`$a === null`).
 
 ## Naming
 

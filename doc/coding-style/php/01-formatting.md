@@ -150,9 +150,9 @@ private const array INLINE_MIME_TYPES = [...];
 
 ## Yoda conditions
 
-Both forms are accepted. The fixer is configured to leave existing comparisons alone in either direction, and `bf-core` is about 99% non-Yoda (`$status === BondStatus::CLOSED`). Write the variable on the left in new code. `[convention]`
+**Yoda conditions are disallowed.** Put the variable on the left and the constant on the right: `$status === BondStatus::CLOSED`, not `BondStatus::CLOSED === $status`; `$value === null`, not `null === $value`. Yoda order surprises readers who are not used to it, and the standard prefers no surprise to a small safety habit that strict types and static analysis already cover.
 
-`phpcs.xml` in `bf-core` still lists `DisallowYodaConditions`; PHP_CodeSniffer is not a CI gate, so ignore it. See [08-open-questions.md](08-open-questions.md).
+The fixer rewrites existing Yoda comparisons (`yoda_style` with `equal`, `identical` and `less_and_greater` set to `false`). `bf-core` is already about 99% non-Yoda; a handful of comparisons will be rewritten the first time the updated standard is applied.
 
 ## Other rewrites the fixer applies
 
