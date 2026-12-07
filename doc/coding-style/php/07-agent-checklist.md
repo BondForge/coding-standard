@@ -6,7 +6,9 @@ A compressed form of documents 01 to 06. When something here is unclear, the ful
 
 - [ ] Read the project's own instructions first (`AGENTS.md`, `.agent_context/`). They override this series.
 - [ ] Find an existing class that does something similar and follow its shape.
-- [ ] Check the placement table in [03](03-naming-and-structure.md). Do not create `src/Domain` or any new top-level layout.
+- [ ] Identify the project's architecture profile (Symfony or Hexagonal) from its own instructions; if it is not stated, ask. See [09](09-architecture-profiles.md).
+- [ ] Place the new file where the profile and the code around it put that kind of class. Do not create, move or remove layers (`src/Domain`, `src/Entity`, …) unless told to.
+- [ ] Hexagonal profile: `Domain` and `Application` must not reference `Infrastructure`, API Platform or HTTP types.
 - [ ] If you need a new service across a boundary, write the interface in a `Contract` namespace first.
 
 ## Every PHP file
@@ -19,6 +21,7 @@ A compressed form of documents 01 to 06. When something here is unclear, the ful
 - [ ] Enums rather than string or integer sets; user-facing text through `label()` and translations.
 - [ ] `\DateTimeImmutable`; global classes written with a leading backslash.
 - [ ] Early returns; no `else` unless it is clearer; `match` over `switch`; no nested loops without cause.
+- [ ] Ternaries are fine; **never nest them**.
 - [ ] Narrowest `catch`; no swallowed exceptions; no internal messages in responses.
 - [ ] Comments explain why and cite the ticket. No debug output.
 

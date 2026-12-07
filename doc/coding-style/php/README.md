@@ -23,6 +23,7 @@ The coding style for BondForge PHP projects, written so that an engineer or a co
 | [06-tooling-and-workflow.md](06-tooling-and-workflow.md) | Linters, static analysis, CI gates, commits, pull requests |
 | [07-agent-checklist.md](07-agent-checklist.md) | One-page summary for agents and reviewers |
 | [08-open-questions.md](08-open-questions.md) | Divergences between written guidance and practice, awaiting a decision |
+| [09-architecture-profiles.md](09-architecture-profiles.md) | The two supported architectures (Symfony and Hexagonal), how a project declares one, and how to migrate. Read with 03 and 04 |
 
 ## Conventions used in these documents
 
@@ -40,6 +41,8 @@ The coding style for BondForge PHP projects, written so that an engineer or a co
 | `[analysis]` | PHPStan, Psalm, PHPMD or PHPMND reports it. |
 | `[test]` | A repository test fails on a violation. |
 | `[convention]` | Followed in the codebase and reviewed by people. No tool checks it. |
+
+**Architecture.** The standard supports two profiles, **Symfony** and **Hexagonal** DDD, and does not lock a project into either. `bf-core` is on the Symfony profile today and is planned to move to Hexagonal, as Rex already is. Layout and layering rules are in [09](09-architecture-profiles.md); everything else applies to both.
 
 **Scope tags.** Most rules apply to every BondForge PHP project. Rules specific to `bf-core` (tenancy, JSend, Rex) are in [04-application-conventions.md](04-application-conventions.md) and marked **bf-core**. Another project adopting this standard should treat those as examples of the pattern, not requirements.
 
@@ -63,4 +66,4 @@ vendor/bin/php-cs-fixer check    # verify, as CI does
 
 ## Adding another language
 
-Each language gets its own directory, `doc/coding-style/<language>/`, with the same shape: a README, formatting, language and types, naming and structure, application conventions, testing, tooling and workflow, an agent checklist, and open questions. Keep the enforcement tags and the requirement words identical so readers move between languages without relearning the notation.
+Each language gets its own directory, `doc/coding-style/<language>/`, with the same shape: a README, formatting, language and types, naming and structure, application conventions, testing, tooling and workflow, an agent checklist, open questions and, where the language has more than one supported architecture, architecture profiles. Keep the enforcement tags and the requirement words identical so readers move between languages without relearning the notation.

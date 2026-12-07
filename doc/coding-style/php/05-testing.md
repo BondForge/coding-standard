@@ -2,6 +2,8 @@
 
 PHPUnit, with the Symfony and DAMA Doctrine Test bundles. Tests are part of the change, not a follow-up.
 
+The layout and database rules below describe `bf-core` (Symfony profile). Rex (Hexagonal profile) mirrors `src` one to one, unit-tests Domain and Application with in-memory fakes and no kernel, and has its own database setup; see [09](09-architecture-profiles.md#tests). Naming, groups, data providers and the "failing test first" rule are common.
+
 ## Layout
 
 Tests live under `tests/`, namespace `App\Tests\`, and mirror `src/`.

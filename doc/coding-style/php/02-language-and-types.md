@@ -80,7 +80,18 @@ User-facing labels are translation keys in new code; see [04](04-application-con
 - Avoid `else`. About 36 remain in 1,090 files. `no_useless_else` removes the pointless ones. `[fixer]`
 - `match` is preferred over `switch` (109 uses against 3). Use `match` with an enum and no `default` so that a new case is a static-analysis error rather than a silent fall-through.
 - Avoid nested loops. Extract the inner loop to a method or use a query.
-- Use `??`, `?->` and arrow functions freely. Use the short ternary `?:` sparingly.
+- Use `??`, `?->` and arrow functions freely.
+- **Ternary operators are fine. Do not nest them.** A ternary chooses between two values; a second `?` inside either branch (parenthesised or not) is a `match`, an `if`/`elseif`, or a named intermediate variable. The short form `?:` is fine for a simple default. `[convention]`
+
+```php
+$label = $bond->isClosed() ? 'Closed' : 'Open';
+
+$label = match (true) {
+    $bond->isClosed()  => 'Closed',
+    $bond->isSettled() => 'Settled',
+    default            => 'Open',
+};
+```
 - Avoid `empty()`; test what you mean (`=== []`, `=== ''`, `=== null`).
 - Strict comparison (`===`, `!==`) unless there is a stated reason.
 

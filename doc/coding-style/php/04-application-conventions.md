@@ -2,6 +2,8 @@
 
 Symfony application patterns. Rules marked **bf-core** describe that application specifically; another BondForge project should adopt the pattern but not necessarily the detail.
 
+Directory names here (`Controller`, `Service`, `Entity`, `Repository`) are those of the **Symfony profile**. The rules about *what each kind of class does* apply in the Hexagonal profile too: a controller becomes a transport adapter, a service becomes an application service, an entity becomes a domain model, and a Doctrine repository becomes an infrastructure implementation of a domain interface. See [09-architecture-profiles.md](09-architecture-profiles.md) for the mapping and for the dependency rule that Hexagonal adds.
+
 ## Controllers
 
 - Thin: orchestrate, do not decide. Business logic belongs in a service.

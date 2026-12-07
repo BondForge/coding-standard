@@ -6,7 +6,9 @@
 
 ## Directory layout
 
-`bf-core` is a **standard Symfony application**. Do not introduce DDD layouts (`src/Domain`, `src/Application`, `src/Infrastructure`, ports/adapters, CQRS handlers). Those patterns are reserved for other BondForge services (Rex, Continental). The namespace root is `App\`, tests are `App\Tests\`.
+The layout depends on the project's **architecture profile**: Symfony (the current profile of `bf-core`) or Hexagonal (Rex, and the planned target for `bf-core`). The standard does not choose between them; the project declares its profile. See [09-architecture-profiles.md](09-architecture-profiles.md) for both layouts, the rules for moving between them, and a mapping table. Do not create or remove layers on your own initiative.
+
+The table below is the **Symfony profile**. The namespace root is `App\`, tests are `App\Tests\`.
 
 | Directory | Holds |
 |---|---|
@@ -28,11 +30,13 @@
 
 Organise by feature inside a directory once it grows (`Service/Collateral/`, `Enum/Bond/`), not by technical type alone. Never edit `vendor/`.
 
+In the Hexagonal profile the top level is the bounded context, and `Domain`, `Application` and `Infrastructure` sit beneath it. The naming rules below apply unchanged.
+
 ## Interfaces and the `Contract` namespace
 
 An interface is recognised by its **namespace**, not by a suffix.
 
-- Interfaces live in a `Contract` namespace: `App\Service\Contract\FileStorage`, `App\Repository\Contract\...`, `App\Event\Contract\AppEvent`.
+- Interfaces live in a `Contract` namespace: `App\Service\Contract\FileStorage`, `App\Repository\Contract\...`, `App\Event\Contract\AppEvent`. (Hexagonal profile: use-case interfaces in `<Context>\Application\Contract`; repository interfaces in `<Context>\Domain\Repository`. A `Contract` namespace holds interfaces only.)
 - Implementations live **outside** `Contract`.
 - An interface is named with a plain **role noun**: `FileStorage`, `Notifier`, `Signer`, `Clock`, `PaymentGateway`, `AppEvent`.
 - Do **not** add an `Interface` suffix or an `I` prefix to a new interface.
